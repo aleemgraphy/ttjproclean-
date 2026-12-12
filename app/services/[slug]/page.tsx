@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowRight,
   ArrowUpRight,
   BadgeCheck,
   Check,
@@ -37,7 +36,7 @@ export async function generateMetadata({
 
   return {
     title: service.name,
-    description: `${service.description} ${service.startingPrice === "Custom" ? "Request a tailored quote" : `Starting from ${service.startingPrice}`} with TTJ Neat Pro in ${site.serviceArea}.`,
+    description: `${service.description} Request a personalized quote with TTJ Neat Pro in ${site.serviceArea}.`,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
       title: `${service.name} | TTJ Neat Pro`,
@@ -71,11 +70,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     areaServed: site.serviceArea,
     offers: {
       "@type": "Offer",
-      priceCurrency: "USD",
-      description:
-        service.startingPrice === "Custom"
-          ? "Custom quote after consultation"
-          : `Starting from ${service.startingPrice}`,
+      description: "Personalized quote after a consultation",
     },
   };
 
@@ -110,16 +105,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <p className="detail-hero__description">{service.longDescription}</p>
 
               <div className="detail-hero__meta">
-                <div className="detail-hero__price">
-                  <span>
-                    {service.startingPrice === "Custom" ? "Pricing" : "Starting from"}
-                  </span>
-                  <strong>
-                    {service.startingPrice === "Custom"
-                      ? "Let’s talk"
-                      : service.startingPrice}
-                  </strong>
-                </div>
                 <span className="detail-hero__meta-item">
                   <Clock3 size={14} aria-hidden="true" />
                   {service.duration}
@@ -207,12 +192,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 Your kind of clean
               </span>
               <h3 style={{ marginTop: 12 }}>
-                {service.startingPrice === "Custom"
-                  ? "Let’s build your quote."
-                  : `From ${service.startingPrice}, tailored to your home.`}
+                A clean built around your home.
               </h3>
               <p>
-                Tell us about your space and we’ll confirm a clear, personal quote
+                Tell us about your space and we’ll build a clear, personal quote
                 within one business day.
               </p>
               <ButtonLink
@@ -295,8 +278,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               description="Add any of these to your quote. We’ll make sure there’s enough time to do them beautifully."
             />
             <div style={{ marginTop: 26 }}>
-              <Link href="/pricing" className="text-link">
-                See all add-ons <ArrowRight size={15} aria-hidden="true" />
+              <Link
+                href={`/contact?service=${service.slug}#quote`}
+                className="text-link"
+              >
+                Ask about extras <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>

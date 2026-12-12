@@ -171,7 +171,7 @@ export function SiteHeader() {
                         </span>
                         <span>
                           <strong>{service.navName}</strong>
-                          <small>{service.startingPrice === "Custom" ? "Custom quote" : `From ${service.startingPrice}`}</small>
+                          <small>{service.eyebrow}</small>
                         </span>
                       </Link>
                     ))}

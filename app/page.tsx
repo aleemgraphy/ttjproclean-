@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   BadgeCheck,
   CalendarDays,
-  Check,
   CheckCircle2,
   HeartHandshake,
   Leaf,
@@ -19,7 +18,6 @@ import {
 import {
   greenClaims,
   pageFaqs,
-  planHighlights,
   processSteps,
   services,
   site,
@@ -56,7 +54,7 @@ const whyPoints = [
   },
   {
     icon: ReceiptText,
-    title: "Clear, fair pricing",
+    title: "Clear, fair quotes",
     description:
       "An honest quote before we arrive. No surprises, no hidden fees, no pressure.",
   },
@@ -276,15 +274,7 @@ export default function Home() {
                 <h3>{service.name}</h3>
                 <p>{service.description}</p>
                 <div className="service-card__footer">
-                  <span className="service-card__price">
-                    {service.startingPrice === "Custom" ? (
-                      <>Tailored quote</>
-                    ) : (
-                      <>
-                        From <strong>{service.startingPrice}</strong>
-                      </>
-                    )}
-                  </span>
+                  <span className="service-card__price">Custom quote</span>
                   <span className="service-card__arrow" aria-hidden="true">
                     <ArrowUpRight size={15} />
                   </span>
@@ -435,58 +425,6 @@ export default function Home() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      <section className="section pricing-section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Thoughtful pricing"
-            title="Simple pricing. No surprise fees."
-            description="Every home is different, so every quote is personal. These starting prices give you a feel for things—your real quote will be confirmed before we clean."
-            align="center"
-          />
-          <div className="pricing-grid">
-            {planHighlights.map((plan) => (
-              <article
-                className={`price-card${plan.popular ? " price-card--highlight" : ""}`}
-                key={plan.name}
-              >
-                <div className="price-card__eyebrow">
-                  <span>{plan.eyebrow}</span>
-                  {plan.popular && (
-                    <span className="price-card__popular">Most loved</span>
-                  )}
-                </div>
-                <h3>{plan.name}</h3>
-                <p className="price-card__description">{plan.description}</p>
-                <div className="price-card__price-row">
-                  <span className="price-card__price">{plan.price}</span>
-                  <span className="price-card__suffix">{plan.suffix}</span>
-                </div>
-                <ul className="price-card__features">
-                  {plan.features.map((feature) => (
-                    <li key={feature}>
-                      <Check size={14} aria-hidden="true" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <ButtonLink
-                  href={plan.href}
-                  variant={plan.popular ? "primary" : "secondary"}
-                  arrow="up"
-                >
-                  {plan.cta}
-                </ButtonLink>
-              </article>
-            ))}
-          </div>
-          <p className="pricing-footnote">
-            <Sparkles size={14} aria-hidden="true" />
-            Final pricing depends on size, condition, and frequency.{" "}
-            <Link href="/pricing">See how pricing works</Link>
-          </p>
         </div>
       </section>
 

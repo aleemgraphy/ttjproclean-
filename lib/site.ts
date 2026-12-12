@@ -46,7 +46,6 @@ export const site = {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "About", href: "/about" },
-    { label: "Pricing", href: "/pricing" },
     { label: "Green living", href: "/green-living" },
     { label: "Contact", href: "/contact" },
   ],

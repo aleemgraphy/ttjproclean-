@@ -126,8 +126,8 @@ export default function ServicesPage() {
               title="A clean for every chapter."
               description="Not sure where to start? Most new homes begin with a deep clean, then settle into a rhythm of recurring care. We’ll help you decide."
             />
-            <Link href="/pricing" className="text-link">
-              Compare pricing <ArrowUpRight size={15} aria-hidden="true" />
+            <Link href="/contact#quote" className="text-link">
+              Get a custom quote <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
@@ -174,12 +174,7 @@ export default function ServicesPage() {
                   </div>
                   <div className="service-row__footer">
                     <span className="service-row__price">
-                      <span>
-                        {service.startingPrice === "Custom" ? "Tailored quote" : "Starting from"}
-                      </span>
-                      {service.startingPrice !== "Custom" && (
-                        <strong>{service.startingPrice}</strong>
-                      )}
+                      <span>Quote tailored to your home</span>
                     </span>
                     <Link
                       href={`/services/${service.slug}`}

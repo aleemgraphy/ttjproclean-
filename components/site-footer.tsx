@@ -6,7 +6,6 @@ import { NewsletterForm } from "@/components/newsletter-form";
 
 const companyLinks = [
   { label: "About us", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Green living", href: "/green-living" },
   { label: "Contact", href: "/contact" },
   { label: "Get a quote", href: "/contact#quote" },

@@ -29,11 +29,10 @@ npm run typecheck
 
 | Route | Description |
 | --- | --- |
-| `/` | Home — hero, services, trust, process, pricing, reviews, green promise, FAQ |
+| `/` | Home — hero, services, trust, process, reviews, green promise, FAQ |
 | `/services` | All services with a comparison table |
 | `/services/[slug]` | Six statically generated service detail pages |
 | `/about` | Story, values, team, and service standards |
-| `/pricing` | Plans, add-ons, condition guide, and pricing FAQs |
 | `/green-living` | Eco philosophy, product standards, and green FAQs |
 | `/contact` | Three-step quote request, contact cards, service area, FAQs |
 | `/privacy`, `/terms` | Starter legal pages |
@@ -42,11 +41,12 @@ npm run typecheck
 
 ## Editing content
 
-Most copy, services, pricing, FAQs, testimonials, service areas, and contact details live in **`lib/site.ts`**. Update the object at the top of that file to change the brand details everywhere.
+Most copy, services, FAQs, testimonials, service areas, and contact details live in **`lib/site.ts`**. Update the object at the top of that file to change the brand details everywhere.
 
 - **Configured contact:** (425) 247-5341 · ttjpro26@gmail.com · 5900 119th Avenue SE, Bellevue, WA 98006
+- **Pricing:** intentionally unpublished. Clients build a personalized quote on the contact page instead of choosing from fixed packages.
 - The production domain in `lib/site.ts` is still a placeholder until the live domain is connected. Social links are also placeholders.
-- Starting prices, review counts, ratings, and testimonials are **sample content** for presentation. Replace them with verified business information before launch.
+- Quote estimates, review counts, ratings, and testimonials are **sample content** for presentation. Replace them with verified business information before launch.
 - Photos are representative stock photos from Unsplash, not photos of actual clients’ homes or team members. See `/credits`.
 - Roboto is self-hosted from Google Fonts in `public/fonts/roboto-latin.woff2`.
 
