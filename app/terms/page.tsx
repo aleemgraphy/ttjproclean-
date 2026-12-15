@@ -48,10 +48,10 @@ export default function TermsPage() {
               <p>
                 We ask for at least 48 hours’ notice to reschedule or cancel a one-time
                 service, and 72 hours’ notice for recurring service. Cancellations with
-                less than 48 hours’ notice may incur a $50 fee. Same-day cancellations,
-                lockouts, and cancellations at arrival are charged at the full service
-                amount, as the time has been reserved for you and our team has planned
-                around it.
+                less than 48 hours’ notice may incur a cancellation fee. Same-day
+                cancellations, lockouts, and cancellations at arrival are charged at the
+                full service amount, as the time has been reserved for you and our team
+                has planned around it.
               </p>
 
               <h2>What we clean</h2>
@@ -76,7 +76,7 @@ export default function TermsPage() {
                 Payment terms are confirmed at booking. Unless otherwise agreed, payment
                 is due when service is completed. Late payments may incur fees, and
                 recurring clients may be required to keep a card on file. Returned
-                payments may be subject to a processing fee. Prices are in US dollars.
+                payments may be subject to a processing fee.
               </p>
 
               <h2>Our happiness promise</h2>

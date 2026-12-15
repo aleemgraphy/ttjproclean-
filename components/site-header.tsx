@@ -97,14 +97,13 @@ export function SiteHeader() {
           <p>
             <Sparkles size={14} aria-hidden="true" />
             <span className="announcement__long">
-              New around here? Enjoy <strong>$25 off</strong> your first deep
-              clean.
+              New around here? Let’s find the right clean for your home.
             </span>
             <span className="announcement__short">
-              New clients get <strong>$25 off</strong> a first deep clean.
+              New here? Get a personal quote.
             </span>
-            <Link href="/contact?service=deep-cleaning#quote">
-              Claim your quote <ArrowUpRight size={13} aria-hidden="true" />
+            <Link href="/contact#quote">
+              Get my quote <ArrowUpRight size={13} aria-hidden="true" />
             </Link>
           </p>
           <a className="announcement__phone" href={site.phoneHref}>

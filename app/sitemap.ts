@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.7 },
     { path: "/green-living", priority: 0.7 },
     { path: "/contact", priority: 0.8 },
+    { path: "/commercial-proposal", priority: 0.8 },
     { path: "/privacy", priority: 0.2 },
     { path: "/terms", priority: 0.2 },
     { path: "/credits", priority: 0.2 },

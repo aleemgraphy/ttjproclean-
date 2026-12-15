@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,18 +33,10 @@ type FormValues = {
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
 
-const basePrices: Record<string, number> = {
-  "home-cleaning": 139,
-  "deep-cleaning": 249,
-  "move-in-move-out": 329,
-  "vacation-rental": 159,
-  "kitchen-bath-detailing": 109,
-};
-
 const frequencyLabels = [
-  { value: "weekly", label: "Weekly", note: "Save 15%" },
-  { value: "biweekly", label: "Every 2 weeks", note: "Save 10%" },
-  { value: "monthly", label: "Monthly", note: "Save 5%" },
+  { value: "weekly", label: "Weekly", note: "Most consistent" },
+  { value: "biweekly", label: "Every 2 weeks", note: "Most popular" },
+  { value: "monthly", label: "Monthly", note: "Light upkeep" },
   { value: "one-time", label: "One-time", note: "No commitment" },
 ];
 
@@ -53,47 +45,6 @@ const conditionLabels = [
   { value: "lived-in", label: "Lived in", note: "A little buildup" },
   { value: "needs-love", label: "Needs some love", note: "Extra detail needed" },
 ];
-
-function roundPrice(value: number) {
-  return Math.round(value / 5) * 5;
-}
-
-function getEstimate(values: FormValues) {
-  const service = services.find((item) => item.slug === values.service);
-  if (!service) return null;
-  if (service.startingPrice === "Custom") return null;
-
-  const base = basePrices[service.slug] ?? Number(service.startingPrice.replace(/\D/g, ""));
-  const sizeAdjust =
-    Math.max(0, Number(values.bedrooms) - 1) * 24 +
-    Math.max(0, Number(values.bathrooms) - 1) * 28;
-
-  const conditionMultiplier =
-    values.condition === "needs-love"
-      ? 1.18
-      : values.condition === "lived-in"
-        ? 1.08
-        : 1;
-
-  const frequencyDiscount =
-    values.frequency === "weekly"
-      ? 0.85
-      : values.frequency === "biweekly"
-        ? 0.9
-        : values.frequency === "monthly"
-          ? 0.95
-          : 1;
-
-  const recurring =
-    values.service === "home-cleaning" &&
-    values.frequency !== "one-time";
-  const low = roundPrice(
-    (base + sizeAdjust) * conditionMultiplier * (recurring ? frequencyDiscount : 1),
-  );
-  const high = roundPrice(low * (values.condition === "needs-love" ? 1.3 : 1.22));
-
-  return { low, high };
-}
 
 export function QuoteForm({ initialService }: { initialService?: string }) {
   const allowedInitial = services.some(
@@ -118,7 +69,6 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const previousStep = useRef(step);
-  const estimate = useMemo(() => getEstimate(values), [values]);
   const selectedService = services.find(
     (service) => service.slug === values.service,
   );
@@ -235,7 +185,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
         <p>
           Thanks, {values.name.split(" ")[0] || "friend"}. Your quote request is
           in—a real person from our small local team will get back to you
-          within one business day with next steps and a confirmed price.
+          within one business day with next steps and your personalized quote.
         </p>
         <div className="quote-success__summary">
           <div>
@@ -252,14 +202,13 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
             <span>Email</span>
             <strong>{values.email}</strong>
           </div>
-          {estimate && (
-            <div>
-              <span>Starting range</span>
-              <strong>
-                ${estimate.low}–${estimate.high}
-              </strong>
-            </div>
-          )}
+          <div>
+            <span>Preferred rhythm</span>
+            <strong>
+              {frequencyLabels.find((option) => option.value === values.frequency)?.label ??
+                values.frequency}
+            </strong>
+          </div>
         </div>
         <div className="quote-success__actions">
           <a className="btn btn--primary btn--md" href={site.phoneHref}>
@@ -339,11 +288,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
                   </span>
                   <span>
                     <strong>{service.navName}</strong>
-                    <small>
-                      {service.startingPrice === "Custom"
-                        ? "Custom quote"
-                        : `From ${service.startingPrice}`}
-                    </small>
+                    <small>{service.eyebrow}</small>
                   </span>
                   <span className="service-picker__check" aria-hidden="true">
                     <Check size={13} />
@@ -366,7 +311,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
             <span>02</span>
             <div>
               <h3>A little about your space.</h3>
-              <p>This helps us give you a thoughtful starting range.</p>
+              <p>This helps us put together a thoughtful, personalized quote.</p>
             </div>
           </div>
 
@@ -454,19 +399,12 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
 
           <div className="live-estimate">
             <div>
-              <span>Your starting range</span>
-              {estimate ? (
-                <strong>
-                  ${estimate.low}–${estimate.high}
-                </strong>
-              ) : (
-                <strong>Let’s talk it through</strong>
-              )}
+              <span>Your quote</span>
+              <strong>Personal &amp; transparent</strong>
             </div>
             <p>
-              {estimate
-                ? "An estimate, not a final bill. We’ll confirm the details with you before booking."
-                : "Commercial spaces and specialty cleans are quoted personally after a quick walkthrough."}
+              Every home is different. We’ll review your details and send a clear,
+              personalized quote before anything is booked.
             </p>
           </div>
         </div>

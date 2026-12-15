@@ -72,8 +72,6 @@ export type Service = {
   tagline: string;
   description: string;
   longDescription: string;
-  startingPrice: string;
-  priceNote: string;
   image: string;
   imageAlt: string;
   icon: ServiceIcon;
@@ -87,7 +85,84 @@ export type Service = {
   perfectFor: { title: string; description: string }[];
   goodToKnow: string[];
   faqs: { question: string; answer: string }[];
+  isCommercial?: boolean;
 };
+
+export type CommercialSectorId =
+  | "churches"
+  | "government"
+  | "community"
+  | "office-buildings"
+  | "property-management"
+  | "retail"
+  | "nonprofit"
+  | "janitorial";
+
+export const commercialSectors: {
+  id: CommercialSectorId;
+  title: string;
+  description: string;
+}[] = [
+  {
+    id: "churches",
+    title: "Churches and places of worship",
+    description:
+      "Respectful, reliable cleaning for sanctuaries, fellowship halls, classrooms, and restrooms.",
+  },
+  {
+    id: "government",
+    title: "Government offices",
+    description:
+      "Dependable janitorial support for public-facing offices and civic teams, with schedules built around your operations.",
+  },
+  {
+    id: "community",
+    title: "Community centers",
+    description:
+      "Thorough care for lobbies, recreation rooms, multipurpose spaces, and high-touch areas.",
+  },
+  {
+    id: "office-buildings",
+    title: "Office buildings",
+    description:
+      "Recurring cleaning for suites, shared spaces, and the details tenants and visitors notice.",
+  },
+  {
+    id: "property-management",
+    title: "Property management companies",
+    description:
+      "A reliable partner for common areas, tenant turnovers, and multi-site portfolios.",
+  },
+  {
+    id: "retail",
+    title: "Retail establishments",
+    description:
+      "Presentable storefronts, fitting rooms, and customer restrooms that reflect your brand.",
+  },
+  {
+    id: "nonprofit",
+    title: "Nonprofit organizations",
+    description:
+      "Practical, respectful service that works with mission-driven teams and schedules.",
+  },
+  {
+    id: "janitorial",
+    title: "Recurring janitorial services",
+    description:
+      "Consistent, scoped cleaning on a nightly, weekly, or fully custom contract schedule.",
+  },
+];
+
+export const commercialServices = [
+  "Recurring janitorial services",
+  "Restroom and breakroom care",
+  "Floor care",
+  "Interior glass and windows",
+  "Event and post-event resets",
+  "Day porter services",
+  "Supply restocking",
+  "Multi-location cleaning",
+];
 
 export const services: Service[] = [
   {
@@ -100,8 +175,6 @@ export const services: Service[] = [
       "Keep your home consistently clean with a thoughtful maintenance clean built around the way you live.",
     longDescription:
       "Our most-loved service is designed to take “clean the house” off your list for good. We follow a detailed room-by-room checklist, bring everything we need, and learn the little things that make your home feel cared for—from the way you like your pillows to the spots the kids always seem to find.",
-    startingPrice: "$139",
-    priceNote: "Starting price for a 1 bed / 1 bath home",
     image: "/images/clean-kitchen.jpg",
     imageAlt:
       "A bright, spotless kitchen with white cabinetry and a large island",
@@ -179,8 +252,6 @@ export const services: Service[] = [
       "Our most thorough one-time clean. We get into the corners, edges, and buildup for a true fresh start.",
     longDescription:
       "A TTJ deep clean is a slow, intentional top-to-bottom reset. We go beyond surface cleaning to tackle soap scum, greasy edges, dusty baseboards, grimy grout, and all those small areas that make a room feel less than fresh. It’s the ideal first visit or seasonal refresh.",
-    startingPrice: "$249",
-    priceNote: "Starting price for a 1 bed / 1 bath home",
     image: "/images/deep-clean.jpg",
     imageAlt:
       "A cleaner in gloves polishing a bathroom mirror with care",
@@ -226,7 +297,7 @@ export const services: Service[] = [
       },
     ],
     goodToKnow: [
-      "Deep cleans are priced on the size and current condition of your home.",
+      "Deep cleans are quoted around the size and current condition of your home.",
       "Homes that haven’t been cleaned in a year or more may need a second visit.",
       "We don’t clean biohazards, pet waste, or exterior windows.",
     ],
@@ -258,8 +329,6 @@ export const services: Service[] = [
       "A detailed, empty-home clean that gets every cabinet, corner, and appliance ready for the next chapter.",
     longDescription:
       "Moving is a lot. Cleaning should not be the thing that keeps your deposit—or your first night—hostage. Our move clean covers everything in a deep clean plus the inside details: cabinets, drawers, fridge, and more. It’s the best way to start fresh in a new space or leave your old one beautifully.",
-    startingPrice: "$329",
-    priceNote: "Starting price for an empty 1 bed / 1 bath home",
     image: "/images/home-clean.jpg",
     imageAlt:
       "A woman carrying a cleaning caddy and broom up a bright staircase",
@@ -337,8 +406,6 @@ export const services: Service[] = [
       "Reliable, detail-obsessed cleans between guests—so every arrival feels like the first.",
     longDescription:
       "Guests notice the little things: a perfectly made bed, a clean coffee pot, a bathroom that smells fresh. Our rental turns treat your listing like a home, not a checklist. We can handle linens, restocking, staging, and a quick condition report between stays.",
-    startingPrice: "$159",
-    priceNote: "Starting price for a studio or one-bedroom rental",
     image: "/images/clean-bedroom.jpg",
     imageAlt:
       "A serene, sunlight-filled bedroom with crisp bedding and warm wood accents",
@@ -407,79 +474,101 @@ export const services: Service[] = [
   },
   {
     slug: "office-cleaning",
-    name: "Office & commercial",
-    navName: "Office & commercial",
-    eyebrow: "Workplace care",
-    tagline: "A thoughtfully clean office changes the whole workday.",
+    name: "Commercial & government cleaning",
+    navName: "Commercial & government",
+    eyebrow: "Commercial contracts",
+    tagline:
+      "Reliable cleaning for the places your community works, gathers, worships, and serves.",
     description:
-      "Dependable recurring cleaning for studios, offices, and small commercial spaces—with flexible after-hours scheduling.",
+      "Contract-ready janitorial and commercial cleaning for churches, government offices, community centers, office buildings, property managers, retail, and nonprofits.",
     longDescription:
-      "A clean workplace says a lot about how a business cares for its people. TTJ Neat Pro provides recurring cleaning for offices, studios, and boutique commercial spaces. We create a scope around your space, your hours, and the way your team actually works.",
-    startingPrice: "Custom",
-    priceNote: "Tailored quote after a quick walkthrough",
+      "Clean, welcoming spaces help people feel safe, respected, and ready to do their best work. We partner with organizations across Bellevue, Seattle, and the Eastside on recurring janitorial services and tailored commercial cleaning contracts. Every scope is built around your facility, operating hours, and the standards your team and visitors expect.",
     image: "/images/clean-office.jpg",
     imageAlt:
-      "A modern office with a long collaboration table, soft seating, and greenery",
+      "A modern, light-filled office with a long collaboration table and greenery",
     icon: "building",
     tint: "mint",
-    bestFor: "Creative studios, professional offices, clinics, and small teams that want a reliable clean without the full-time overhead.",
-    cadence: "Weekly, biweekly, or custom",
-    duration: "Scoped to your space",
+    badge: "Contract-ready",
+    bestFor:
+      "Churches and places of worship, government offices, community centers, office buildings, property management companies, retail establishments, nonprofit organizations, and teams needing recurring janitorial services.",
+    cadence: "Recurring contracts or custom schedules",
+    duration: "Scoped to your facility",
+    isCommercial: true,
     includes: [
-      "Workstations, shared desks, and communal tables dusted and wiped",
-      "Kitchen and breakroom counters, sinks, and exteriors cleaned",
+      "Recurring janitorial schedules built around your operating hours",
+      "Workstations, shared desks, and communal areas dusted and wiped",
+      "Kitchen and breakroom counters, sinks, and appliance exteriors cleaned",
       "Restrooms cleaned, sanitized, and restocked",
       "Floors vacuumed, swept, and mopped",
       "Trash and recycling emptied with fresh liners",
       "Glass entry points, interior windows, and high-touch surfaces",
-      "Reception and meeting-room reset",
-      "Custom checklist and after-hours access coordination",
+      "Reception, meeting rooms, and shared spaces reset",
+      "Written scope of work and a named point of contact",
+      "After-hours access coordination and quality checks",
     ],
     extras: [
       "Appliance interiors",
       "Fridge and microwave clean-out",
       "Event or post-event reset",
-      "Quarterly deep clean",
+      "Seasonal deep clean",
       "Window blinds dusting",
       "Day porter services",
+      "Supply restocking",
+      "Multi-location scheduling",
     ],
     perfectFor: [
       {
-        title: "Small teams",
+        title: "Churches and community spaces",
         description:
-          "A clean office without hiring, training, or managing a dedicated in-house cleaner.",
+          "Welcoming sanctuaries, fellowship halls, classrooms, and community rooms kept clean with care.",
       },
       {
-        title: "Your best impression",
+        title: "Government and public facilities",
         description:
-          "Partners and clients notice a fresh lobby, a sparkling breakroom, and spotless restrooms.",
+          "Dependable service for public-facing offices and civic teams, with schedules built around your operations.",
       },
       {
-        title: "After hours",
+        title: "Offices, retail, and property teams",
         description:
-          "We work around your team’s schedule so cleaning never interrupts the work that pays the bills.",
+          "One reliable partner for workplaces, storefronts, common areas, and tenant spaces across your portfolio.",
       },
     ],
     goodToKnow: [
-      "Commercial service begins with a short walkthrough so we can build an accurate scope.",
-      "We coordinate key or building access with your office manager.",
-      "Monthly invoicing and priority scheduling are available for recurring clients.",
+      "Commercial contracts begin with a walkthrough and a written scope of work.",
+      "We coordinate access, security, and cleaning hours around your operations.",
+      "Recurring contracts can include monthly invoicing and a named account contact.",
+      "We welcome the opportunity to review your RFP, building specifications, or multi-site requirements.",
     ],
     faqs: [
+      {
+        question: "Do you provide recurring janitorial services?",
+        answer:
+          "Yes. Recurring janitorial service is the foundation of our commercial program. We can build a nightly, weekly, or custom schedule around your operating hours, with a written scope and a consistent crew.",
+      },
+      {
+        question: "Do you work with government offices and property managers?",
+        answer:
+          "Yes. We provide commercial cleaning for government offices, community centers, property management companies, and other organizations that need a reliable, insured cleaning partner. Tell us about your procurement process and we will follow it.",
+      },
+      {
+        question: "Can you clean multiple locations?",
+        answer:
+          "Yes. We support multi-site organizations with coordinated schedules and a single point of contact. Share your locations and requirements so we can build the right proposal.",
+      },
+      {
+        question: "What information do you need for a commercial proposal?",
+        answer:
+          "A short description of your facilities, locations, operating hours, approximate square footage, the services you need, and your preferred schedule is enough to get started. We will follow up with a walkthrough and a written scope.",
+      },
       {
         question: "Do you clean after business hours?",
         answer:
           "Yes, we can schedule evening cleans and coordinate secure entry with your building manager or office lead. Availability varies by route and location.",
       },
       {
-        question: "How is office pricing calculated?",
-        answer:
-          "After a quick walkthrough, we price based on square footage, the number of restrooms and kitchens, the frequency you need, and any specialty surfaces.",
-      },
-      {
         question: "Can we start with a one-time clean?",
         answer:
-          "Absolutely. Many clients begin with a one-time deep clean and then move to a recurring plan once they see the difference.",
+          "Absolutely. Many clients begin with a one-time deep clean or project and move to a recurring contract once they see the difference.",
       },
     ],
   },
@@ -493,8 +582,6 @@ export const services: Service[] = [
       "A focused deep clean for the rooms that take the most wear—grease, soap scum, limescale, and all.",
     longDescription:
       "If your kitchen or bathroom needs more than a surface wipe, this is the service. We descaled, degreased, polished, and detail the hardest-working rooms in your home. It’s also a great add-on to any recurring clean or a thoughtful refresh before guests arrive.",
-    startingPrice: "$109",
-    priceNote: "Starting price for one kitchen or one bathroom",
     image: "/images/clean-bathroom.jpg",
     imageAlt:
       "A serene white bathroom with a freestanding tub and soft natural light",
@@ -539,7 +626,7 @@ export const services: Service[] = [
       },
     ],
     goodToKnow: [
-      "Pricing is for one kitchen or one bathroom; additional rooms are quoted separately.",
+      "This service covers one kitchen or one bathroom; additional rooms are quoted separately.",
       "We use plant-based descalers and allow dwell time for tough hard-water spots.",
       "Some older grout or silicone may not return to its original color—we’ll always be honest about what’s achievable.",
     ],
@@ -560,173 +647,6 @@ export const services: Service[] = [
           "Those are popular add-ons. Our standard detailing covers the exterior; interiors can be added when your quote is confirmed.",
       },
     ],
-  },
-];
-
-export const planHighlights = [
-  {
-    name: "Refresh",
-    eyebrow: "Best for upkeep",
-    price: "$139",
-    suffix: "starting / visit",
-    description: "A consistent reset for an already-loved home.",
-    features: [
-      "Kitchens & bathrooms",
-      "Dusting + floor care",
-      "Beds made & light tidy",
-      "Weekly, biweekly, or monthly",
-      "Bring-your-own eco kit",
-    ],
-    popular: false,
-    cta: "Start with a refresh",
-    href: "/contact?service=home-cleaning#quote",
-  },
-  {
-    name: "Signature deep clean",
-    eyebrow: "Most loved",
-    price: "$249",
-    suffix: "starting / visit",
-    description: "Our top-to-bottom reset for everything daily cleaning misses.",
-    features: [
-      "Everything in Refresh",
-      "Baseboards + door frames",
-      "Tile, grout + soap scum",
-      "Interior glass + mirrors",
-      "Extra time for the details",
-    ],
-    popular: true,
-    cta: "Book a deep clean",
-    href: "/contact?service=deep-cleaning#quote",
-  },
-  {
-    name: "Move clean",
-    eyebrow: "A clean slate",
-    price: "$329",
-    suffix: "starting / visit",
-    description: "The empty-home clean that makes moving feel lighter.",
-    features: [
-      "Everything in Deep clean",
-      "Inside cabinets + drawers",
-      "Inside the refrigerator",
-      "Closets + empty shelving",
-      "Final walk-through",
-    ],
-    popular: false,
-    cta: "Book a move clean",
-    href: "/contact?service=move-in-move-out#quote",
-  },
-];
-
-export const plans = [
-  {
-    name: "Home cleaning",
-    cadence: "Ongoing care",
-    price: "$139",
-    priceNote: "starting price",
-    description:
-      "A reliable reset for the whole home. Perfect for weekly, biweekly, or monthly upkeep.",
-    features: [
-      "Kitchen and bathroom cleaning",
-      "Dusting and surface wipe-downs",
-      "Vacuuming and mopping",
-      "Trash and liner refresh",
-      "Eco-friendly supplies included",
-      "Custom care notes on file",
-    ],
-    cta: "Choose home cleaning",
-    href: "/contact?service=home-cleaning#quote",
-    highlight: false,
-    note: "Save time with a recurring plan",
-  },
-  {
-    name: "Deep cleaning",
-    cadence: "The full reset",
-    price: "$249",
-    priceNote: "starting price",
-    description:
-      "A slower, more detailed clean that brings every corner back to its best.",
-    features: [
-      "Everything in home cleaning",
-      "Baseboards and door frames",
-      "Tile, grout, and soap scum treatment",
-      "Cabinet fronts and kitchen edges",
-      "Shower tracks and glass",
-      "Detailed final walk-through",
-    ],
-    cta: "Choose a deep clean",
-    href: "/contact?service=deep-cleaning#quote",
-    highlight: true,
-    note: "Recommended as your first visit",
-  },
-  {
-    name: "Move-in / out",
-    cadence: "A clean slate",
-    price: "$329",
-    priceNote: "starting price",
-    description:
-      "Leave a home spotless or start fresh in a new one. Every empty-space detail covered.",
-    features: [
-      "Everything in deep cleaning",
-      "Inside cabinets and drawers",
-      "Inside the refrigerator",
-      "Closets and empty shelving",
-      "Baseboards, frames, and doors",
-      "Final walk-through included",
-    ],
-    cta: "Choose a move clean",
-    href: "/contact?service=move-in-move-out#quote",
-    highlight: false,
-    note: "Homes should be empty",
-  },
-];
-
-export const addOns = [
-  { name: "Interior oven", price: "$35", note: "A little extra shine where it counts." },
-  { name: "Interior refrigerator", price: "$35", note: "Because clean shelves make everything feel new." },
-  { name: "Interior windows", price: "From $8", note: "Per pane, streak-free and bright." },
-  { name: "Laundry & folding", price: "$25", note: "Per load, wash and dry on site." },
-  { name: "Linen change", price: "$20", note: "Per bed; fresh linens ready to go." },
-  { name: "Inside cabinets", price: "From $45", note: "Empty cabinets only, please." },
-  { name: "Balcony or patio", price: "From $45", note: "A sweep, wipe, and fresh-air finish." },
-  { name: "Pet-hair detail", price: "From $30", note: "Extra time for the furry roommates." },
-];
-
-export const cleanConditions = [
-  {
-    level: "01",
-    name: "Spotless",
-    description:
-      "Minimal use, already professionally maintained, and nothing needs deep scrubbing. Vacation homes and guest suites often live here.",
-  },
-  {
-    level: "02",
-    name: "Professionally maintained",
-    description:
-      "Cleaned at least twice a month. Baseboards, cabinets, and floors only need light attention or spot-cleaning.",
-  },
-  {
-    level: "03",
-    name: "Maintained",
-    description:
-      "Deep-cleaned at least monthly. Very mild buildup, light soap scum, some pet hair, and everyday dust.",
-  },
-  {
-    level: "04",
-    name: "Kept up but lived in",
-    description:
-      "A busy, high-use home with areas that need extra scrubbing. This is about 60% of the homes we care for.",
-  },
-  {
-    level: "05",
-    name: "Well used",
-    description:
-      "No professional clean in the last year. Visible buildup across multiple areas and extra time needed to reset.",
-  },
-  {
-    level: "06",
-    name: "Needs special love",
-    description:
-      "A year or longer since a thorough clean. We may recommend a second visit to bring everything to a maintained baseline.",
   },
 ];
 
@@ -787,9 +707,9 @@ export const faqs = [
       "A standard clean covers the kitchen, bathrooms, living areas, dusting, vacuuming, mopping, mirrors, and a light tidy. We bring our own plant-based products and equipment. For the first visit, we usually recommend a deep clean so we can start from a fresh, maintained baseline.",
   },
   {
-    question: "How do you price a clean?",
+    question: "How do quotes work?",
     answer:
-      "Pricing is based on the size of your home, its current condition, the service you choose, and how often you’d like us to visit. Our online quote form gives you a helpful starting range, then a real person confirms the details before anything is booked.",
+      "Every home is different, so every quote is personal. We look at the size and condition of your home, the service you choose, and how often you’d like us to visit. Share those details in our quote form and a real person will follow up with your personalized quote.",
   },
   {
     question: "Do I need to be home during my clean?",
@@ -809,7 +729,7 @@ export const faqs = [
   {
     question: "Can I reschedule or cancel?",
     answer:
-      "Plans change—we get it. Let us know at least 48 hours before your arrival window and there’s no rescheduling fee. Cancellations within 24–48 hours may incur a $50 fee; same-day cancellations are charged the full service cost because your cleaning team has reserved that time.",
+      "Plans change—we get it. Let us know at least 48 hours before your arrival window and there’s no rescheduling fee. Cancellations within 24–48 hours may incur a cancellation fee; same-day cancellations are charged the full service cost because your cleaning team has reserved that time.",
   },
   {
     question: "Do you bring all the supplies?",
@@ -877,5 +797,4 @@ export const greenClaims = [
 export const pageFaqs = {
   home: faqs.slice(0, 5),
   services: faqs.slice(0, 6),
-  pricing: [faqs[1], faqs[2], faqs[3], faqs[5], faqs[7]],
 };

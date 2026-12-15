@@ -9,6 +9,7 @@ const companyLinks = [
   { label: "Green living", href: "/green-living" },
   { label: "Contact", href: "/contact" },
   { label: "Get a quote", href: "/contact#quote" },
+  { label: "Commercial proposals", href: "/commercial-proposal" },
 ];
 
 export function SiteFooter() {

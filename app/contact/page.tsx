@@ -42,7 +42,7 @@ export default function ContactPage() {
         description={
           <>
             Tell us a little about your space and we’ll send a clear, personal quote
-            within one business day. No pressure, no automated pricing, no
+            within one business day. No pressure, no automated quotes, no
             commitment.
           </>
         }
@@ -100,7 +100,7 @@ export default function ContactPage() {
                 <div className="contact-next__item">
                   <span>02</span>
                   <strong>You get a clear quote</strong>
-                  <p>A personal price and checklist, usually within one business day.</p>
+                  <p>A personal quote and checklist, usually within one business day.</p>
                 </div>
                 <div className="contact-next__item">
                   <span>03</span>

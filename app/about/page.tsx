@@ -76,10 +76,15 @@ export default function AboutPage() {
         }
         description={
           <>
-            TTJ Neat Pro is a small, independent Bellevue-based cleaning team
-            built on a simple belief: a clean home should feel like a deep
-            breath. Every visit is a chance to make someone’s day a little
-            lighter.
+            TTJ Pro Neat &amp; Support Services is a woman-owned business based
+            in Bellevue, Washington. Founded by Julliet Lwakatare, our company is
+            committed to providing reliable, professional and personalized
+            cleaning services to families, businesses and communities.
+            <br />
+            <br />
+            Our mission is to create clean, comfortable and welcoming
+            environments while treating every client with respect, integrity and
+            care.
           </>
         }
         aside={

@@ -89,7 +89,6 @@ export default function Home() {
     url: site.url,
     telephone: site.phone,
     email: site.email,
-    priceRange: "$$",
     image: `${site.url}/images/hero-cleaning.jpg`,
     address: {
       "@type": "PostalAddress",
@@ -274,7 +273,9 @@ export default function Home() {
                 <h3>{service.name}</h3>
                 <p>{service.description}</p>
                 <div className="service-card__footer">
-                  <span className="service-card__price">Custom quote</span>
+                  <span className="service-card__price">
+                    {service.isCommercial ? "Custom proposal" : "Custom quote"}
+                  </span>
                   <span className="service-card__arrow" aria-hidden="true">
                     <ArrowUpRight size={15} />
                   </span>
@@ -401,7 +402,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="How it works"
               title="Three steps to a lighter home."
-              description="No long questionnaires, no mystery pricing. Just a simple path from “I need help” to “this feels amazing.”"
+              description="No long questionnaires, no mystery quotes. Just a simple path from “I need help” to “this feels amazing.”"
             />
             <p className="process-note">
               Most quote requests get a personal reply within one business day.

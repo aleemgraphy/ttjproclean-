@@ -24,7 +24,7 @@ import { CtaBand } from "@/components/cta-band";
 export const metadata: Metadata = {
   title: "Cleaning Services",
   description:
-    "Explore thoughtful home cleaning, deep cleans, move-in / move-out cleaning, vacation rental turns, office cleaning, and kitchen & bath detailing in Bellevue, Seattle, and the Eastside.",
+    "Explore thoughtful home cleaning, deep cleans, move-in / move-out cleaning, vacation rental turns, commercial & government cleaning, and kitchen & bath detailing in Bellevue, Seattle, and the Eastside.",
   alternates: { canonical: "/services" },
 };
 
@@ -174,7 +174,11 @@ export default function ServicesPage() {
                   </div>
                   <div className="service-row__footer">
                     <span className="service-row__price">
-                      <span>Quote tailored to your home</span>
+                      <span>
+                        {service.isCommercial
+                          ? "Proposal tailored to your organization"
+                          : "Quote tailored to your home"}
+                      </span>
                     </span>
                     <Link
                       href={`/services/${service.slug}`}

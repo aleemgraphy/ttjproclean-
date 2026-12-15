@@ -8,7 +8,7 @@ A modern, editorial-style marketing site for **TTJ Neat Pro** — a thoughtful h
 
 ![TTJ Neat Pro desktop homepage](preview/home-desktop.png)
 
-More screenshots are in [`preview/`](preview): desktop home, services, and contact, plus mobile home and contact.
+More screenshots are in [`preview/`](preview): desktop home, services, contact, commercial service, and commercial proposal, plus mobile home and contact.
 
 ## Run it locally
 
@@ -35,6 +35,7 @@ npm run typecheck
 | `/about` | Story, values, team, and service standards |
 | `/green-living` | Eco philosophy, product standards, and green FAQs |
 | `/contact` | Three-step quote request, contact cards, service area, FAQs |
+| `/commercial-proposal` | Dedicated commercial & government proposal request form |
 | `/privacy`, `/terms` | Starter legal pages |
 | `/credits` | Unsplash photography and open-source credits |
 | `/sitemap.xml`, `/robots.txt` | Generated SEO routes |
@@ -44,17 +45,19 @@ npm run typecheck
 Most copy, services, FAQs, testimonials, service areas, and contact details live in **`lib/site.ts`**. Update the object at the top of that file to change the brand details everywhere.
 
 - **Configured contact:** (425) 247-5341 · ttjproneatcare@gmail.com · 5900 119th Avenue SE, Bellevue, WA 98006
-- **Pricing:** intentionally unpublished. Clients build a personalized quote on the contact page instead of choosing from fixed packages.
+- **Pricing:** no service prices are displayed. Clients request a personalized quote on the contact page or a written commercial proposal for commercial and government work.
 - The production domain in `lib/site.ts` is still a placeholder until the live domain is connected. Social links are also placeholders.
-- Quote estimates, review counts, ratings, and testimonials are **sample content** for presentation. Replace them with verified business information before launch.
+- Review counts, ratings, and testimonials are **sample content** for presentation. Replace them with verified business information before launch.
 - Photos are representative stock photos from Unsplash, not photos of actual clients’ homes or team members. See `/credits`.
 - Roboto is self-hosted from Google Fonts in `public/fonts/roboto-latin.woff2`.
 
 ## Forms
 
-The quote form is a fully functional front-end experience: it validates each step, estimates a starting range, handles errors, and shows a confirmation state. It is **not connected to a backend yet**.
+The quote form is a fully functional front-end experience: it validates each step, collects the details needed for a personalized quote, handles errors, and shows a confirmation state. No service prices are displayed. It is **not connected to a backend yet**.
 
-Before launch, point the submit handler in `components/quote-form.tsx` at your preferred form endpoint, CRM, email service, or server action. The confirmation screen can stay as-is.
+The dedicated commercial proposal form in `components/commercial-proposal-form.tsx` collects organization type, locations, square footage, preferred schedule, and services for commercial and government leads. It uses the same front-end-only pattern as the quote form.
+
+Before launch, point the submit handlers in `components/quote-form.tsx` and `components/commercial-proposal-form.tsx` at your preferred form endpoint, CRM, email service, or server action. The confirmation screens can stay as-is.
 
 ## Visual system
 
@@ -87,7 +90,7 @@ Every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflo
 
 - Next.js switches to `output: "export"` with `basePath: "/ttjproclean-"` and `trailingSlash: true`
 - Images use a small custom loader so their URLs include the repository base path
-- All marketing pages are pre-rendered; the contact form still handles service preselection and quote estimates in the browser
+- All marketing pages are pre-rendered; the contact form still handles service preselection in the browser
 
 To recreate the static export locally:
 
