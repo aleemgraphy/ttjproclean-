@@ -21,7 +21,7 @@ export const site = {
   serviceArea: "Bellevue, Seattle & the Eastside",
   url: "https://ttjneatpro.com",
   rating: "4.9",
-  reviewCount: 186,
+  reviewCount: 12,
   neighborhoods: [
     "Bellevue",
     "Kirkland",
@@ -766,7 +766,7 @@ export const testimonials = [
 ];
 
 export const stats = [
-  { value: "500+", label: "Homes made lighter" },
+  { value: "50+", label: "Homes made lighter" },
   { value: "4.9/5", label: "Average client rating" },
   { value: "100%", label: "Happiness promise" },
   { value: "100%", label: "Plant-based products" },

@@ -179,7 +179,7 @@ export default function Home() {
                 </span>
                 <p>
                   <strong>{site.rating}/5 from local homes</strong>
-                  Trusted by 500+ local households
+                  Trusted by 50+ local households
                 </p>
               </div>
             </div>
