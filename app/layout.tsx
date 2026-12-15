@@ -13,6 +13,8 @@ const roboto = localFont({
   display: "swap",
 });
 
+const pagesBasePath = process.env.GITHUB_PAGES === "true" ? "/ttjproclean-" : "";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -62,11 +64,22 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      {
+        url: `${pagesBasePath}/icon.svg`,
+        type: "image/svg+xml",
+      },
+      {
+        url: `${pagesBasePath}/icon-192.png`,
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: `${pagesBasePath}/icon-512.png`,
+        sizes: "512x512",
+        type: "image/png",
+      },
     ],
-    apple: "/apple-icon.png",
+    apple: `${pagesBasePath}/apple-icon.png`,
   },
 };
 

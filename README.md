@@ -75,7 +75,28 @@ Before launch, point the submit handler in `components/quote-form.tsx` at your p
 
 ## Deploy
 
+### Vercel (primary)
+
 Deploys cleanly to Vercel or any Node host that supports Next.js. Set `site.url` in `lib/site.ts` to your production domain before deploying, then update the Open Graph image if desired.
+
+### GitHub Pages (static alternative)
+
+The site is also published to GitHub Pages at **[https://aleemgraphy.github.io/ttjproclean-/](https://aleemgraphy.github.io/ttjproclean-/)**.
+
+Every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds a static export and deploys it. When `GITHUB_PAGES=true`:
+
+- Next.js switches to `output: "export"` with `basePath: "/ttjproclean-"` and `trailingSlash: true`
+- Images use a small custom loader so their URLs include the repository base path
+- All marketing pages are pre-rendered; the contact form still handles service preselection and quote estimates in the browser
+
+To recreate the static export locally:
+
+```powershell
+$env:GITHUB_PAGES = "true"
+npm run build
+```
+
+The output is written to `out/`. GitHub Pages is a static mirror only, so form submissions still require your chosen backend endpoint.
 
 ## Photo credits
 

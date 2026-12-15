@@ -25,15 +25,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-type ContactPageProps = {
-  searchParams: Promise<{ service?: string | string[] }>;
-};
-
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const params = await searchParams;
-  const requestedService =
-    typeof params.service === "string" ? params.service : undefined;
-
+export default function ContactPage() {
   return (
     <>
       <PageHero
@@ -94,7 +86,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       <section className="contact-section" id="quote">
         <div className="container contact-layout">
           <div className="contact-main">
-            <QuoteForm initialService={requestedService} />
+            <QuoteForm />
             <div className="contact-next">
               <p className="contact-next__head">
                 <Sparkles size={14} aria-hidden="true" /> What happens next

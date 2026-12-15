@@ -310,9 +310,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 We serve {site.serviceArea} with flexible weekly, biweekly, and
                 one-time appointments.
               </p>
-              <a href="/contact#quote">
+              <Link href="/contact#quote">
                 Ask us anything <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
           <FaqList items={service.faqs} />

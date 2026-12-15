@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -123,6 +124,26 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
   );
   const totalSteps = 3;
 
+  // Static deployments (GitHub Pages) do not have server-side search params.
+  // Read the service from the URL after hydration so deep links still preselect it.
+  useEffect(() => {
+    if (initialService) return;
+    const queryService = new URLSearchParams(window.location.search).get(
+      "service",
+    );
+    if (
+      !queryService ||
+      !services.some((service) => service.slug === queryService)
+    ) {
+      return;
+    }
+    setValues((current) =>
+      current.service === queryService
+        ? current
+        : { ...current, service: queryService },
+    );
+  }, [initialService]);
+
   useEffect(() => {
     if (previousStep.current !== step) {
       const root = document.getElementById("quote-form-root");
@@ -245,9 +266,9 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
             <span>Call {site.phone}</span>
             <Phone size={16} aria-hidden="true" />
           </a>
-          <a className="text-link" href="/services">
+          <Link className="text-link" href="/services">
             Explore our services <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
         <p className="quote-success__fineprint">
           Need to add something? Email us at{" "}
