@@ -43,7 +43,7 @@ npm run typecheck
 
 Most copy, services, FAQs, testimonials, service areas, and contact details live in **`lib/site.ts`**. Update the object at the top of that file to change the brand details everywhere.
 
-- **Configured contact:** (425) 247-5341 · ttjpro26@gmail.com · 5900 119th Avenue SE, Bellevue, WA 98006
+- **Configured contact:** (425) 247-5341 · ttjproneatcare@gmail.com · 5900 119th Avenue SE, Bellevue, WA 98006
 - **Pricing:** intentionally unpublished. Clients build a personalized quote on the contact page instead of choosing from fixed packages.
 - The production domain in `lib/site.ts` is still a placeholder until the live domain is connected. Social links are also placeholders.
 - Quote estimates, review counts, ratings, and testimonials are **sample content** for presentation. Replace them with verified business information before launch.
